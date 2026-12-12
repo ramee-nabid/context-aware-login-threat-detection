@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="welcome-section">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Security Dashboard</h1>
+            <p>Monitor university authentication and potential threats.</p>
+        </div>
+
+        <div class="welcome-icon">A</div>
+    </div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Users</p>
+            <h2>{{ stats.total_users }}</h2>
+            <span>Registered accounts</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Authentication Events</p>
+            <h2>{{ stats.total_events }}</h2>
+            <span>Total recorded events</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Successful Logins</p>
+            <h2>{{ stats.successful_logins }}</h2>
+            <span>Accepted attempts</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Failed Logins</p>
+            <h2>{{ stats.failed_logins }}</h2>
+            <span>Rejected attempts</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Incidents</p>
+            <h2>{{ stats.total_incidents }}</h2>
+            <span>Detected security incidents</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Open Incidents</p>
+            <h2>{{ stats.open_incidents }}</h2>
+            <span>Require investigation</span>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Authentication Events</h2>
+                <p>Latest login attempts recorded by the system</p>
+            </div>
+        </div>
+
+        {% if events %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Timestamp</th>
+                        <th>IP Address</th>
+                        <th>Device</th>
+                        <th>Status</th>
+                        <th>Score</th>
+                        <th>Risk</th>
+                        <th>Detection Reasons</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event["username"] }}</td>
+                        <td>{{ event["timestamp"] }}</td>
+                        <td>{{ event["ip_address"] }}</td>
+                        <td>{{ event["device_id"] }}</td>
+
+                        <td>
+                            {% if event["success"] %}
+                                <span class="status success">Success</span>
+                            {% else %}
+                                <span class="status danger">Failed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ event["risk_score"] }}/100</td>
+
+                        <td>
+                            <span class="risk {{ event['risk_level'] }}">
+                                {{ event["risk_level"]|title }}
+                            </span>
+                        </td>
+
+                        <td>{{ event["reasons"] or "None" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+            <div class="empty-state">
+                <p>No authentication events recorded.</p>
+            </div>
+        {% endif %}
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Security Incidents</h2>
+                <p>Medium- and high-risk events requiring attention</p>
+            </div>
+        </div>
+
+        {% if incidents %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Time</th>
+                        <th>Incident</th>
+                        <th>Severity</th>
+                        <th>Risk Score</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for incident in incidents %}
+                    <tr>
+                        <td>{{ incident["username"] }}</td>
+                        <td>{{ incident["timestamp"] }}</td>
+                        <td>{{ incident["description"] }}</td>
+
+                        <td>
+                            <span class="risk {{ incident['severity'] }}">
+                                {{ incident["severity"]|title }}
+                            </span>
+                        </td>
+
+                        <td>{{ incident["risk_score"] }}/100</td>
+                        <td>{{ incident["status"]|title }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+            <div class="empty-state">
+                <p>No security incidents detected yet.</p>
+            </div>
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
+

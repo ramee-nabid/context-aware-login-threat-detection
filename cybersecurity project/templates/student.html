@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="welcome-section">
+        <div>
+            <p class="eyebrow">STUDENT PORTAL</p>
+            <h1>Welcome, {{ username }}</h1>
+            <p>Monitor your recent account authentication activity.</p>
+        </div>
+
+        <div class="welcome-icon">S</div>
+    </div>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Recent Login Activity</h2>
+                <p>Your latest authentication events</p>
+            </div>
+        </div>
+
+        {% if events %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>IP Address</th>
+                        <th>Device</th>
+                        <th>Status</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event["timestamp"] }}</td>
+                        <td>{{ event["ip_address"] }}</td>
+                        <td>{{ event["device_id"] }}</td>
+
+                        <td>
+                            {% if event["success"] %}
+                                <span class="status success">Successful</span>
+                            {% else %}
+                                <span class="status danger">Failed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ event["risk_score"] }}/100</td>
+
+                        <td>
+                            <span class="risk {{ event['risk_level'] }}">
+                                {{ event["risk_level"]|title }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">✓</div>
+            <h3>No login activity yet</h3>
+            <p>Your authentication events will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css', v='20') }}">
+
+    <style>
+        /* Styles apply only to the registration page */
+        .register-card {
+            width: 100%;
+            max-width: 540px;
+        }
+
+        .register-card .register-field {
+            margin-bottom: 16px;
+        }
+
+        .register-card .register-field label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .register-card .register-field input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d8d8d8;
+            border-radius: 9px;
+            background: white;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .register-card .register-field input:focus {
+            outline: 2px solid #b8dcd0;
+            border-color: #8bbfae;
+        }
+
+        .register-card .register-submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .register-card .register-bottom {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .register-card .register-bottom a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body class="login-body">
+
+    <main class="split-login">
+
+        <!-- Campus image on the left -->
+        <section class="picture-side">
+            <img src="{{ url_for('static', filename='images/campus.jpg') }}"
+                 alt="University campus">
+        </section>
+
+        <!-- Registration form on the right -->
+        <section class="form-side">
+
+            <div class="login-page">
+
+                <div class="login-card register-card">
+
+                    <h2>Create Account</h2>
+
+                    <p>Register for your university account</p>
+
+                    <!-- Flash messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <form method="POST" action="{{ url_for('register') }}">
+
+                        <div class="register-field">
+                            <label for="full_name">Full Name</label>
+                            <input
+                                type="text"
+                                id="full_name"
+                                name="full_name"
+                                placeholder="Enter your full name"
+                                maxlength="100"
+                                autocomplete="name"
+                                required>
+                        </div>
+
+                        <div class="register-field">
+                            <label for="username">Username</label>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Choose a username"
+                                maxlength="80"
+                                autocomplete="username"
+                                required>
+                        </div>
+
+                        <div class="register-field">
+                            <label for="password">Password</label>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required>
+                        </div>
+
+                        <div class="register-field">
+                            <label for="confirm_password">Confirm Password</label>
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Enter password again"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required>
+                        </div>
+
+                        <button type="submit" class="register-submit">
+                            Register
+                        </button>
+
+                    </form>
+
+                    <div class="register-bottom">
+                        Already have an account?
+                        <a href="{{ url_for('login') }}">Sign in</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
